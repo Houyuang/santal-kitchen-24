@@ -27,6 +27,10 @@ if (top + heart + base !== 20 || top / 20 !== 0.2 || base / 20 !== 0.5) {
   console.error("ratio check failed: parts do not sum to 20g");
   process.exit(1);
 }
+if (!entry.includes("95%") || !entry.includes("Patch test")) {
+  console.error("safety check failed: alcohol strength or patch test missing");
+  process.exit(1);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output/entry.txt";
 const outPath = outDir.endsWith("entry.txt") ? outDir : join(outDir, "entry.txt");
